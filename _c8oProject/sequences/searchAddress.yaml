@@ -1,0 +1,39 @@
+comment: |
+  The addresses that match a text, best first (search of the Base Adresse Nationale, France), used by the location field of the
+  forms to suggest addresses while the respondent types one, and to find the position of an address typed when the GPS is
+  refused. q: 3 to 200 characters. Calls limited per minute with getGeocode (js/geocodeGuard.js), responses cached for a day.
+  Output: features, the GeoJSON features of the addresses (properties.label, postcode, city, score; geometry.coordinates
+  longitude then latitude), 5 at most.
+responseExpiryDate: absolute,86400
+↓Input_variables [steps.InputVariablesStep-1765500000010]: 
+↓CheckRequest [steps.SimpleStep-1765500000011]: 
+  expression: |
+    include("js/geocodeGuard.js");
+    geocodeGuard.checkQuery(q, context);
+↓Call_Transaction [steps.TransactionStep-1765500000012]: 
+  output: false
+  sourceTransaction: lib_Geocoding.geo_api_gouv_fr.adresse_search
+  ↓q [variables.StepVariable-1765500000013]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1765500000010
+          - java.lang.String: 
+            - ↑value: ./q/text()
+    value: 
+↓Copy [steps.XMLCopyStep-1765500000014]: 
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1765500000012
+        - java.lang.String: 
+          - ↑value: ./document/object/features
+↓q [variables.RequestableVariable-1765500000015]: 
+  comment: The text of the address searched, 3 to 200 characters
+↓Test_Case [core.TestCase]: 
+  ↓q [variables.TestCaseVariable-1765500000016]: 
+    value: 184 rue du temple paris

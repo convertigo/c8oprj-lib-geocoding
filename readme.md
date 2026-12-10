@@ -34,10 +34,10 @@ Symbol  | value
 ------| ------
 lib_Geocoding.provider | Can be "geo_api_gouv_fr" if you wants to use [geo.api.gouv.fr](https://geo.api.gouv.fr/) or "bings_map" if you wants to use [Bing Maps](https://www.bingmapsportal.com/)
 lib_Geocoding.BingsMapsApiKey.secret | Your **API key** value you copied from previous step if you choose [Bing Maps](https://www.bingmapsportal.com/)
-lib_Geocoding.maxRequestsPerMinute | Optional. Maximum number of **getGeocode** calls per minute for the whole server. Default: 600
-lib_Geocoding.maxRequestsPerMinutePerSession | Optional. Maximum number of **getGeocode** calls per minute for one HTTP session. Default: 60
+lib_Geocoding.maxRequestsPerMinute | Optional. Maximum number of **getGeocode** and **searchAddress** calls per minute for the whole server. Default: 600
+lib_Geocoding.maxRequestsPerMinutePerSession | Optional. Maximum number of **getGeocode** and **searchAddress** calls per minute for one HTTP session. Default: 60
 
-When one of these limits is reached, **getGeocode** answers "Too many geocoding requests, try again later" until the current minute is over.
+When one of these limits is reached, **getGeocode** and **searchAddress** answer "Too many geocoding requests, try again later" until the current minute is over.
 
 ## Sequences
 
@@ -46,6 +46,7 @@ __lib_Geocoding__ provides sequences you can call in your projects
 Sequence  | Action
 ------| ------
 getGeocode | Return an object with human-readable address from coordinates. <br>Takes 3 variables :<br> - **point** : The coordinates of the location that you want to reverse geocode. A point is specified by a latitude and a longitude.<br >- **includeEntityTypes** : Specifies the entity types that you want to return in the response. Only the types you specify will be returned. If the point cannot be mapped to the entity types you specify, no location information is returned in the response.<br >
+searchAddress | Return the addresses that match a text, best first, from the search of the [Base Adresse Nationale](https://adresse.data.gouv.fr/) (France), the service of getGeocode with geo_api_gouv_fr. <br>Takes 1 variable :<br> - **q** : the text of the address searched, 3 to 200 characters.<br>Answers **features**: the GeoJSON features of 5 addresses at most (**properties.label**, **postcode**, **city**, **score**; **geometry.coordinates**: longitude then latitude). Its responses are cached for 24 hours, and its calls count in the limits per minute of getGeocode.
 
 ### Coordinates accepted by getGeocode
 

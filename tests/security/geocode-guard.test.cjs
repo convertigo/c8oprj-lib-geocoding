@@ -61,3 +61,23 @@ test('getGeocode checks its request first and caches its responses', () => {
   const yaml = fs.readFileSync(path.join(root, '_c8oProject/sequences/getGeocode.yaml'), 'utf8');
   assert.match(yaml, /\nresponseExpiryDate: absolute,86400\n↓Input_variables \[steps\.InputVariablesStep-\d+\]: \n↓CheckRequest \[steps\.SimpleStep-\d+\]: \n  expression: \|\n    include\("js\/geocodeGuard\.js"\);\n    geocodeGuard\.check\(latitude, longitude, context\);\n/);
 });
+
+test('searchAddress: an address of 3 to 200 characters is searched, counted with the reverse geocoding', () => {
+  const { guard, session } = makeGuard({ perSession: '3' });
+  const context = session();
+  assert.equal(guard.query('  184   rue du Temple '), '184 rue du Temple', 'its spaces folded');
+  assert.equal(guard.query('ab'), null, 'too short');
+  assert.equal(guard.query('x'.repeat(201)), null, 'too long');
+  assert.equal(guard.limit('20'), 10);
+  assert.equal(guard.limit('0'), 1);
+  assert.equal(guard.limit(undefined), 5);
+  assert.throws(() => guard.checkQuery('ab', context), /3 to 200 characters/);
+  assert.doesNotThrow(() => guard.checkQuery('184 rue du Temple', context));
+  assert.doesNotThrow(() => guard.check('48.8674', '2.3636', context));
+  assert.doesNotThrow(() => guard.checkQuery('rue de Rivoli', context));
+  assert.throws(() => guard.checkQuery('rue de Rivoli', context), /Too many geocoding requests/, 'one limit for both');
+  const sequence = fs.readFileSync(path.join(root, '_c8oProject/sequences/searchAddress.yaml'), 'utf8');
+  assert.match(sequence, /geocodeGuard\.checkQuery\(q, context\);/);
+  assert.match(sequence, /sourceTransaction: lib_Geocoding\.geo_api_gouv_fr\.adresse_search/);
+  assert.match(sequence, /responseExpiryDate: absolute,86400/);
+});

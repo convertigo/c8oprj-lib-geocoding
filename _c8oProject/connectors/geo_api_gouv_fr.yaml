@@ -9,3 +9,15 @@ server: api-adresse.data.gouv.fr
     httpName: lon
   ↓lat [variables.RequestableHttpVariable-1610013161731]: 
     httpName: lat
+↓adresse_search [transactions.JsonHttpTransaction]: 
+  accessibility: Private
+  comment: The addresses that match a text (search of the Base Adresse Nationale), best first.
+  subDir: search/
+  ↓q [variables.RequestableHttpVariable-1765500000001]: 
+    httpName: q
+  ↓limit [variables.RequestableHttpVariable-1765500000002]: 
+    httpName: limit
+    value: 5
+  ↓autocomplete [variables.RequestableHttpVariable-1765500000003]: 
+    httpName: autocomplete
+    value: 1

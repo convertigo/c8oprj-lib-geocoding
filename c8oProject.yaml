@@ -2,11 +2,12 @@
 ↓lib_Geocoding [core.Project]: 
   comment: Convertigo Mobile builder Project
   corsOrigin: =Origin
-  version: 1.0.5
+  version: 1.0.6
   ↓bingMapsApi [connectors.HttpConnector]: 🗏 connectors/bingMapsApi.yaml
   ↓geo_api_gouv_fr [connectors.HttpConnector]: 🗏 connectors/geo_api_gouv_fr.yaml
   ↓void [connectors.SqlConnector]: 🗏 connectors/void.yaml
   ↓getGeocode [sequences.GenericSequence]: 🗏 sequences/getGeocode.yaml
+  ↓searchAddress [sequences.GenericSequence]: 🗏 sequences/searchAddress.yaml
   ↓MobileBuilderTemplate [references.ProjectSchemaReference]: 
     comment: mobile builder template
     projectName: mobilebuilder_tpl_7_9_0=https://github.com/convertigo/c8oprj-mobilebuilder-tpl/archive/mobilebuilder_tpl_7_9_0.zip
